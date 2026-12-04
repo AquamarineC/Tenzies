@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Die from './components/Die'
 
 function App() { 
@@ -8,18 +8,18 @@ function App() {
 
   function generateAllNewDice(){
 
-    let randomNumberArray = []
+    const randomNumberArray = []
 
     for(var i = 0; i < 10; i++) {
-      let roll = Math.floor(Math.random() * 6) + 1
+      const roll = Math.floor(Math.random() * 6) + 1
       randomNumberArray.push(roll)
     }
-
     return(
       randomNumberArray
     )
   }
 
+    console.log(generateAllNewDice())
 
 
 
@@ -31,7 +31,7 @@ function App() {
     
       <main className=' '>
         <div className='dice-container'>
-            <Die value={6}></Die>
+            <Die value={0}></Die>
             <Die value={6}></Die>
             <Die value={6}></Die>
             <Die value={4}></Die>
@@ -40,7 +40,7 @@ function App() {
             <Die value={6}></Die>
             <Die value={1}></Die>
             <Die value={6}></Die>
-            <Die value={6}></Die>
+            <Die value={6}></Die> 
         </div>
         
       </main>
