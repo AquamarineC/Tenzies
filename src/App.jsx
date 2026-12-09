@@ -3,7 +3,14 @@ import Die from './components/Die'
 
 function App() { 
 
-// 12:04
+
+  const[dieNumbers, setDieNumbers] = useState(generateAllNewDice())
+
+  useEffect(
+      () => {
+        setDieNumbers
+      }
+  ,[])
 
 
   function generateAllNewDice(){
@@ -18,29 +25,14 @@ function App() {
       randomNumberArray
     )
   }
-
-    console.log(generateAllNewDice())
-
-
-
-  
-
-
+ 
 
   return (
     
       <main className=' '>
         <div className='dice-container'>
-            <Die value={0}></Die>
-            <Die value={6}></Die>
-            <Die value={6}></Die>
-            <Die value={4}></Die>
-            <Die value={6}></Die>
-            <Die value={6}></Die>
-            <Die value={6}></Die>
-            <Die value={1}></Die>
-            <Die value={6}></Die>
-            <Die value={6}></Die> 
+          {dieNumbers.map((num) => 
+          <Die value = {num} />)}
         </div>
         
       </main>
