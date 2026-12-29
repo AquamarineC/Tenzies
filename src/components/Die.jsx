@@ -1,9 +1,14 @@
 
 export default function Die(props){
 
+    const styles = {
+        backgroundColor: props.isHeld ? '#59e391' : "white",
+    }
+
+
     return(
-        <button className="  ">
-            {props.value}
+        <button onClick={() => props.hold(props.id)} style={styles} >
+            {props.value}   
         </button>
     )
 }
