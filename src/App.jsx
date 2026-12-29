@@ -5,10 +5,16 @@ import { nanoid } from 'nanoid'
 function App() { 
 
 
+  
+
+
   const[dieNumbers, setDieNumbers] = useState(generateAllNewDice())
 
    
-
+if(dieNumbers.every(die => die.isHeld) && dieNumbers.every(die => (die.value === dieNumbers[0].value))){
+    console.log("Game Won!")
+  }
+  
 
   function generateAllNewDice(){
 
@@ -26,13 +32,17 @@ function App() {
       randomNumberArray 
       
     )
-  } 
-
-  console.log(dieNumbers)
+  }
 
   function rollDice (){
-    setDieNumbers(generateAllNewDice) 
-  }
+    setDieNumbers (prev => prev.map(die => 
+       die.isHeld ? die : 
+          {...die, value: Math.floor(Math.random() * 6) + 1})
+      )
+       
+
+    }
+  
 
   function hold(id){
       setDieNumbers(prev =>{
@@ -54,6 +64,8 @@ function App() {
   return (
     
       <main className=' '>
+        <h1 className="title">Tenzies</h1>
+            <p className="instructions">Roll until all dice are the same. Click each die to freeze it at its current value between rolls.</p>
         <div className='dice-container'>
           {dieNumbers.map(item => <Die hold={hold} id={item.id} key={item.id} value={item.value} isHeld={item.isHeld}/>)}
 
