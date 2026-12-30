@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react'
 import Die from './components/Die'
 import { nanoid } from 'nanoid'
 
+import { useWindowSize } from 'react-use'
+ 
+import Confetti from 'react-confetti'
+
 function App() { 
 
 
@@ -10,10 +14,9 @@ function App() {
 
   const[dieNumbers, setDieNumbers] = useState(generateAllNewDice())
 
-   
-if(dieNumbers.every(die => die.isHeld) && dieNumbers.every(die => (die.value === dieNumbers[0].value))){
-    console.log("Game Won!")
-  }
+  const { width, height } = useWindowSize()
+
+   const gameWon = (dieNumbers.every(die => die.isHeld) && dieNumbers.every(die => (die.value === dieNumbers[0].value)))
   
 
   function generateAllNewDice(){
@@ -70,7 +73,11 @@ if(dieNumbers.every(die => die.isHeld) && dieNumbers.every(die => (die.value ===
           {dieNumbers.map(item => <Die hold={hold} id={item.id} key={item.id} value={item.value} isHeld={item.isHeld}/>)}
 
         </div>
-        <button onClick={rollDice} className='border-4 bg-blue-300 h-15 w-20'>ROLL</button>
+        <button onClick={rollDice} className='text-nowrap border-4 bg-blue-300 w-26 h-10 '>{gameWon ? "New Game" : "ROLL"}</button>
+        {gameWon ? <Confetti
+            width={width}
+            height={height}
+              /> : null} 
       </main>
     
   )
